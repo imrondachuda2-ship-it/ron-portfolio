@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ron · Art Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=DM+Sans:wght@500;700&family=Kanit:wght@500;700;800&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: มั่นใจ ตรง ชัด แบบโปสเตอร์โรงพิมพ์ ประโยคสั้น ตามด้วยคำอธิบายจริง
+   IDEA: โปสเตอร์ฮาล์ฟโทนจากโรงพิมพ์ ประกอบกันเป็นโมดูลมุมมน 40px ต่อกันด้วยรอยต่อ 16px
+   PICTURE: สนามจุดฮาล์ฟโทนส้มบนม่วงที่ขยับเป็นคลื่น เว้นช่องให้หัวเรื่องซ้ายบน และช่องปุ่มขวาล่าง
+   COLOUR+TYPE: เทาอุ่น #e2e2df, ครีม, ส้ม #fc5000, ม่วง #524ae9, ดำ · Barlow Condensed/Kanit 800 + DM Sans/Anuphan 500
+   LAYOUT: โปสเตอร์ → แถวตัวเลขส้มต่อกัน → แถลงการณ์ → คู่การ์ดสลับซ้ายขวา → ตัวเลือกบท + แผงม่วง → วิดีโอ → ราง → ไทม์ไลน์ → ปิดท้ายแผงดำ */
+:root{color-scheme:light dark;--bg:light-dark(#e2e2df,#141315);--panel:light-dark(#f7f6f3,#211f23);--ink:light-dark(#070607,#efeee9);--soft:light-dark(rgba(7,6,7,.62),rgba(239,238,233,.66));--dot:light-dark(rgba(7,6,7,.07),rgba(239,238,233,.06));--or:#fc5000;--vi:#524ae9;--wh:#f7f6f2;--lemon:#f2ef89;--disp:"Barlow Condensed","Kanit",sans-serif;--body:"DM Sans","Anuphan",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 var(--body);overflow-x:clip}
+img,video{display:block;max-width:100%}a{color:inherit}
+.disp{font-family:var(--disp);font-weight:800;line-height:1;text-wrap:balance}
+.h2{font:800 clamp(44px,6.4vw,80px)/1.08 var(--disp);margin:0;text-align:center;text-wrap:balance}
+.box{max-width:1900px;margin:0 auto;padding:0 clamp(16px,3.9vw,56px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:12px 24px;border-radius:800px;background:var(--or);color:var(--wh);font:500 16px/1.25 var(--body);text-decoration:none;border:0;cursor:pointer;transition:background .1s cubic-bezier(.44,0,.56,1)}
+.btn:hover{background:#e24800}.btn.big{height:56px;padding:0 28px;font-size:17px}
+.btn.dot{background:transparent;color:var(--ink);border:1.5px dotted var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--vi);outline-offset:3px}
+.r40{border-radius:40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+#prog{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:70}
+.hint{display:inline-flex;align-items:center;gap:10px;background:var(--lemon);color:#070607;border-radius:800px;padding:8px 16px 8px 12px;font:500 14px/1.3 var(--body)}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(252,80,0,.6);animation:pul 1.6s infinite}
+@keyframes pul{70%{box-shadow:0 0 0 10px rgba(252,80,0,0)}100%{box-shadow:0 0 0 0 rgba(252,80,0,0)}}
+.hrow{display:flex;justify-content:center;margin-top:24px}
+#intro{position:fixed;inset:0;z-index:100;background:#524ae9;color:#f7f6f2;overflow:hidden;cursor:pointer;animation:iout .5s 3.2s forwards}
+@keyframes iout{to{opacity:0;visibility:hidden}}
+#intro .ib{position:absolute;inset:-20%;background-image:radial-gradient(circle,#fc5000 0 36%,transparent 39%);background-size:24px 24px}
+#intro .iw{position:absolute;inset:0;font:900 clamp(64px,17vw,250px)/.9 var(--disp)}
+#intro .iw span{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);white-space:nowrap;opacity:0;text-shadow:0 6px 0 #070607}
+#intro .iw .last{opacity:1}#intro .iw .last i{font-style:normal;color:#fc5000;text-shadow:none}
+#intro .ic{position:absolute;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:end;gap:16px}
+#intro .ic b{font:900 clamp(56px,9vw,120px)/1 var(--disp)}#intro .ic small{font:500 15px/1.4 var(--body);opacity:.9;text-align:right}
+.tick{padding:56px 0 0;overflow:hidden}
+.tk{overflow:hidden;margin-top:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tkt{display:flex;gap:16px;width:max-content;animation:tkm 70s linear infinite;padding:12px 0}
+.tk:hover .tkt,.tk:focus-within .tkt{animation-play-state:paused}
+@keyframes tkm{to{transform:translateX(-50%)}}
+.tc{all:unset;box-sizing:border-box;cursor:pointer;width:260px;background:var(--panel);border-radius:28px;padding:10px 10px 16px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tc:hover,.tc:focus-visible{transform:translateY(-8px) rotate(-1.5deg)}.tc:focus-visible{outline:3px solid var(--vi)}
+.tc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.tc span{display:inline-block;margin:12px 6px 6px;background:var(--lemon);color:#070607;font:500 12px/1.2 var(--body);padding:5px 10px;border-radius:24px}
+.tc b{display:block;margin:0 8px;font:800 22px/1.05 var(--disp)}
+.tc em{display:block;margin:6px 8px 0;font:500 13px/1.3 var(--body);font-style:normal;color:var(--or)}
+.words{background:var(--or);color:#070607;transform:rotate(-2.2deg);margin:40px -4vw;padding:22px 0;overflow:hidden}
+.words div{display:flex;gap:40px;width:max-content;animation:tkm 38s linear infinite reverse;font:900 clamp(40px,6vw,76px)/1 var(--disp);white-space:nowrap}
+.words div span::after{content:"●";color:var(--wh);margin-left:40px;font-size:.45em;vertical-align:middle}
+.tun{position:relative}
+.tv{position:relative;height:100svh;display:grid;place-items:center;overflow:hidden;perspective:900px}
+.tcs{position:absolute;inset:0;z-index:1;transform-style:preserve-3d;pointer-events:none}
+.tcd{position:absolute;left:50%;top:50%;width:clamp(150px,19vw,280px);margin:-90px 0 0 -110px;border-radius:24px;overflow:hidden;border:3px solid #070607;box-shadow:10px 10px 0 #070607;background:#070607;opacity:0;will-change:transform,opacity}
+.tcd img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tcd span{position:absolute;left:10px;bottom:10px;background:var(--lemon);color:#070607;font:500 12px/1.2 var(--body);padding:5px 10px;border-radius:24px}
+.tv .mani{position:relative;z-index:3;transform:translateZ(0);text-align:center;padding:0 16px}
+.tv .tsub{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;z-index:3}
+.no3d .tcd{display:none}.no3d .tv{height:auto;padding:120px 0}
+.chips button{position:relative;overflow:hidden}
+.chips button::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,0)*100%);background:var(--or)}
+.stage img.on{animation:kb 6s ease-out forwards}@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ap{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:800px;background:rgba(247,246,242,.16);font:500 14px/1.2 var(--body);cursor:pointer}
+.ap:focus-visible{outline:3px solid var(--lemon)}
+.stage .cnt{position:absolute;right:14px;top:14px;z-index:2;background:#070607;color:var(--wh);font:800 18px/1 var(--disp);padding:8px 12px;border-radius:800px}
+.vc{position:relative}
+.snd{position:absolute;left:30px;top:30px;z-index:2;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--or);color:var(--wh);font:500 14px/1 var(--body);padding:10px 16px;border-radius:800px;min-height:40px}
+.track{scroll-snap-type:none!important}
+.soc{position:relative}.soc a{position:relative}
+.soc a::after{content:attr(data-l);position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font:500 13px/1 var(--body);color:var(--ink);white-space:nowrap}
+.rs .soc{margin-bottom:26px}
+@media(max-width:860px){.tc{width:210px}.tcd{margin:-60px 0 0 -75px}.snd{left:24px;top:24px}}
+@media (prefers-reduced-motion:reduce){.tkt,.words div{animation:none}.tk{overflow-x:auto}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true"><div class="ib"></div><div class="iw"><span>ออกแบบ.</span><span>เล่าเรื่อง.</span><span>นำทีม.</span><span>สอนศิลปะ.</span><span class="last">ron<i>.</i></span></div><div class="ic"><b id="icn">00</b><small>กำลังเปิดพอร์ตของรอน<br>แตะเพื่อข้าม</small></div></div>
+
+<style>
+.nav{position:fixed;top:12px;left:50%;z-index:60;transform:translateX(-50%);width:calc(100% - 2*clamp(16px,3.9vw,56px));max-width:1788px;display:flex;align-items:center;gap:10px;height:64px;padding:8px 8px 8px 24px;border-radius:800px;background:rgba(247,246,243,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:width .45s cubic-bezier(.44,0,.56,1),background .3s}
+.nav.sm{width:min(560px,calc(100% - 32px));background:var(--panel)}
+.brand{font:900 28px/1 var(--disp);text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.brand i{font-style:normal;color:var(--or)}
+.nl{display:flex;gap:22px;margin-left:auto;padding:0 18px;border-left:1.5px dotted var(--soft);border-right:1.5px dotted var(--soft)}
+.nl a{text-decoration:none;white-space:nowrap}.nl a:hover{color:#000}
+.nav .btn{margin-left:auto}.nl+.btn{margin-left:0}
+@media(max-width:860px){.nl{display:none}.nav{padding-left:20px}}
+</style>
+<nav class="nav" id="nav" aria-label="เมนูหลัก">
+  <a class="brand" href="#top">ron<i>.</i></a>
+  <div class="nl"><a href="#work">ผลงาน</a><a href="#awards">รางวัล</a><a href="#video">วิดีโอ</a><a href="#lead">ผู้นำ</a></div>
+  <a class="btn" href="#contact">ติดต่อผม</a>
+</nav>
+
+<style>
+.hero{padding-top:96px}
+.poster{position:relative;height:clamp(600px,53vw,765px);border-radius:40px;overflow:hidden;background:var(--vi)}
+.poster canvas{position:absolute;inset:0;width:100%;height:100%}
+.pk1{position:absolute;left:0;top:0;width:49%;padding:30px 44px 36px 4px;background:var(--bg);border-bottom-right-radius:40px;z-index:2}
+.pk1 small{display:inline-block;background:var(--lemon);color:#070607;padding:7px 14px;border-radius:24px;font:500 15px/1.25 var(--body);margin-bottom:18px}
+.pk1 h1{font:800 clamp(56px,6.7vw,104px)/.94 var(--disp);margin:0;letter-spacing:-.005em}
+.pk2{position:absolute;right:0;bottom:0;width:min(539px,44%);padding:30px 4px 4px 36px;background:var(--bg);border-top-left-radius:40px;z-index:2}
+.pk2 p{font:500 18px/1.5 var(--body);margin:0 0 20px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.poster{height:auto;background:none;overflow:visible}.poster canvas{position:relative;height:300px;border-radius:32px;background:var(--vi)}.pk1,.pk2{position:relative;width:auto;padding:8px 2px 24px;border-radius:0}.pk2{padding:24px 2px 0}.pk1 h1{font-size:clamp(50px,14vw,72px)}}
+</style>
+<header class="hero box" id="top">
+  <div class="poster">
+    <div class="pk1"><small>พอร์ตโฟลิโอ · นักศึกษาตัวอย่าง วันครู 2570</small><h1>ศิลปะต้อง<br>ออกไปเจอคน</h1></div>
+    <canvas id="ht" aria-hidden="true"></canvas>
+    <div class="pk2"><p>ผมรอน กูอิมรอน ดาจูดา ว่าที่ครูศิลปะ ปี 4 ม.อ. ปัตตานี สี่ปีที่ผ่านมาผมพาศิลปะออกจากห้องเรียน ไปให้คนได้จับ ได้ลอง ได้คิดต่อ</p><div class="acts"><a class="btn big" href="#work">ดูผลงาน</a><a class="btn big dot" href="#video">ดูวิดีโอ</a></div></div>
+  </div>
+</header>
+<section class="tick" aria-label="ผลงานเด่น"><div class="box"><span class="hint"><i></i>ผลงานวิ่งมาให้ดูเรื่อย ๆ · แตะการ์ดไหนก็ได้ เพื่อดูเรื่องเต็ม</span></div><div class="tk"><div class="tkt" id="tkt"></div></div></section>
+
+<style>
+.proof{padding-block:168px 120px}
+.proof .sub{text-align:center;margin:20px auto 0;max-width:560px;font-size:18px;color:var(--soft)}
+.prow{max-width:1166px;margin:80px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15.4px}
+.pc{position:relative;background:var(--or);color:var(--wh);border-radius:40px;padding:36px;min-height:251px;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.pc:not(:last-child)::after{content:"";position:absolute;right:-16px;top:50%;width:17px;height:44px;margin-top:-22px;background:var(--or)}
+.pc span{font:500 18px/1.4 var(--body)}
+.pc b{font:800 clamp(56px,5.5vw,72px)/1 var(--disp)}
+.marks{max-width:1166px;margin:16px auto 0;background:var(--panel);border-radius:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.marks div{padding:26px 18px;text-align:center;font:800 22px/1.15 var(--disp);border-left:1.5px dotted var(--soft)}
+.marks div:first-child{border-left:0}
+.marks small{display:block;font:500 13px/1.4 var(--body);color:var(--soft);margin-top:4px}
+@media(max-width:860px){.proof{padding-block:96px 72px}.prow,.marks{grid-template-columns:repeat(2,minmax(0,1fr))}.pc:nth-child(2)::after{display:none}.pc{min-height:200px;padding:28px}.marks div:nth-child(3){border-left:0}.marks div{border-top:1.5px dotted var(--soft)}.marks div:nth-child(-n+2){border-top:0}}
+</style>
+<section class="proof box" aria-labelledby="pf">
+  <h2 class="h2" id="pf" data-r>สี่ปี ไม่เคยเว้น<br>สักปี</h2>
+  <p class="sub" data-r>นำทีมทุกปี จากประธานชั้นปี ถึงประธานสาขา เกรดเฉลี่ยสะสม 3.72</p>
+  <div class="prow">
+    <div class="pc" data-r><span>ปีที่รับบทผู้นำต่อเนื่อง</span><b data-n="4">4</b></div>
+    <div class="pc" data-r><span>ชั่วโมงกิจกรรม จาก 27 กิจกรรมในระบบ</span><b data-n="190">190</b></div>
+    <div class="pc" data-r><span>โครงการที่เป็นผู้จัดหรือผู้รับผิดชอบ</span><b data-n="10">10</b></div>
+    <div class="pc" data-r><span>ผู้ชมนิทรรศการ ECHO ที่ผมเป็นประธาน</span><b data-n="300" data-plus>300+</b></div>
+  </div>
+  <div class="marks" data-r>
+    <div>ม.อ. ปัตตานี<small>ศิลปศึกษา · คณะศึกษาศาสตร์</small></div>
+    <div>หาดใหญ่วิทยาคาร<small>ศิษย์เก่า · วิทยากรรับเชิญ</small></div>
+    <div>ส.น.ท. TMSA<small>หัวหน้าสำนักสื่อสาร</small></div>
+    <div>สถาบันกัลยาณิวัฒนา<small>สถานที่จัด ECHO</small></div>
+  </div>
+</section>
+
+<style>
+.dots{position:relative}
+.dots::before{content:"";position:absolute;inset:-60px 0;z-index:-1;background-image:var(--dotsvg);background-size:1200px 800px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);opacity:1}
+.mani{font:800 clamp(44px,13.1vw,189px)/.94 var(--disp);margin:0;text-wrap:balance}
+.feat{overflow-x:clip;padding-block:40px 160px}
+.pair{display:grid;grid-template-columns:minmax(0,544fr) minmax(0,768fr);gap:16px;margin-top:16px}
+.pair.rev{grid-template-columns:minmax(0,768fr) minmax(0,544fr)}.pair.rev .fc{order:2}
+.fc{background:var(--panel);border-radius:40px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:540px}
+.badge{width:76px;height:76px;border-radius:16px;background:#070607;display:grid;place-items:center}
+.fc h3{font:800 clamp(34px,3.2vw,44px)/1 var(--disp);margin:0 0 20px}
+.fc p{margin:0 0 12px;font-size:17px}
+.fc .lab{display:inline-block;background:var(--lemon);color:#070607;padding:7px 14px;border-radius:24px;font:500 14px/1.25 var(--body);margin-bottom:16px}
+.art{border-radius:40px;overflow:hidden;position:relative;display:grid;place-items:center;padding:48px}
+.art.o{background:var(--or)}.art.v{background:var(--vi)}
+.art img{width:100%;height:100%;max-height:520px;object-fit:cover;border-radius:24px;border:3px solid #070607;box-shadow:12px 12px 0 #070607}
+.art.fit img{object-fit:contain;background:#fff}
+@media(max-width:860px){.feat{overflow-x:clip;padding-block:72px 96px}.pair,.pair.rev{grid-template-columns:1fr}.pair.rev .fc{order:0}.fc{min-height:0;padding:32px 28px}.art{padding:28px}}
+</style>
+<div class="words" aria-hidden="true"><div><span>ECHO</span><span>ศิลปนิพนธ์</span><span>ซิลค์สกรีน</span><span>เวที NICE 2025</span><span>มาสคอต 3D</span><span>วิทยากร ม.1</span><span>ค่ายอาสา</span><span>บาหลี</span><span>ECHO</span><span>ศิลปนิพนธ์</span><span>ซิลค์สกรีน</span><span>เวที NICE 2025</span><span>มาสคอต 3D</span><span>วิทยากร ม.1</span><span>ค่ายอาสา</span><span>บาหลี</span></div></div>
+<section class="tun" id="tun" aria-labelledby="mf"><div class="tv"><div class="tcs" id="tcs"></div><h2 class="mani" id="mf">ออกแบบเป็น.<br>เล่าเรื่องเป็น.</h2><div class="tsub"><span class="hint"><i></i>เลื่อนลงต่อ ผลงานจะพุ่งเข้าหาคุณ</span></div></div></section>
+<section class="feat box dots" id="awards" aria-label="รางวัล">
+  <div class="pair">
+    <article class="fc" data-r><div class="badge"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><g fill="#f7f6f2"><circle cx="8" cy="8" r="3"/><circle cx="21" cy="8" r="3"/><circle cx="34" cy="8" r="3"/><circle cx="8" cy="21" r="3"/><circle cx="21" cy="21" r="5"/><circle cx="34" cy="21" r="3"/><circle cx="21" cy="34" r="3"/><circle cx="8" cy="34" r="2"/><circle cx="34" cy="34" r="2"/></g></svg></div>
+      <div><span class="lab">รองชนะเลิศอันดับ 2</span><h3>มาสคอตคณะ จากโจทย์สีแสด สู่โมเดล 3D</h3><p>ประกวดออกแบบ EDU MASCOT “น้องอีดู” แข่งกับนักเรียน นักศึกษา และบุคคลทั่วไป ผมตีความโจทย์เป็น “หนังสือ” สัญลักษณ์ของครู</p><p style="color:var(--soft)">หัดปั้น 3D เองจากคลิปสอนต่างประเทศเพื่อส่งงานนี้ · 25 ธ.ค. 2567</p></div></article>
+    <div class="art o fit" data-r><img src="img/mascot.jpg" alt="แบบมาสคอต น้องอีดู และความหมายของสี" loading="lazy"></div>
+  </div>
+  <div class="pair rev">
+    <article class="fc" data-r><div class="badge"><svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><g fill="#f7f6f2"><circle cx="10" cy="8" r="3"/><circle cx="10" cy="21" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="21" cy="14" r="3"/><circle cx="21" cy="28" r="3"/><circle cx="32" cy="21" r="4"/></g></svg></div>
+      <div><span class="lab">ชนะเลิศ</span><h3>VDO แนะนำหลักสูตร คว้าที่หนึ่งของคณะ</h3><p>ผมทำตั้งแต่สตอรี่บอร์ด วางฉาก ถ่ายทำ จนถึงตัดต่อ เล่าเรื่องสาขาศิลปศึกษาผ่านเพื่อนร่วมสาขา</p><p><a class="btn dot" href="#video">ดูวิดีโอที่ผมตัดต่อ</a></p></div></article>
+    <div class="art v" data-r><img src="img/poster.jpg" alt="โปสเตอร์แสดงความยินดี Art Edu" loading="lazy" style="object-position:top"></div>
+  </div>
+</section>
+
+<style>
+.cats{padding-block:200px 160px}
+.cg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:16px;margin-top:80px;align-items:start}
+.cl{display:flex;flex-direction:column;gap:10px}
+.cb{all:unset;box-sizing:border-box;border:1.5px dotted var(--ink);border-radius:800px;padding:18px 28px;font:800 28px/1 var(--disp);letter-spacing:.02em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:64px;transition:background .2s}
+.cb:hover{background:var(--panel)}.cb:focus-visible{outline:3px solid var(--vi)}
+.cb.on{border:0;background:var(--panel);border-radius:40px;padding:32px;flex-direction:column;align-items:flex-start;gap:16px;cursor:default}
+.cb .ds{display:none;font:500 16px/1.55 var(--body);letter-spacing:0}
+.cb.on .ds{display:block}.cb.on .bg2{display:grid}
+.cb .bg2{display:none;width:56px;height:56px;border-radius:14px;background:#070607;place-items:center}
+.cb .t{font-size:inherit}.cb.on .t{font-size:clamp(34px,3vw,44px)}
+.story{background:var(--vi);color:var(--wh);border-radius:40px;padding:clamp(24px,3.3vw,48px);display:grid;gap:28px;min-height:640px}
+.stage{position:relative;aspect-ratio:16/10;border-radius:24px;overflow:hidden;background:#3d36b8}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s cubic-bezier(.44,0,.56,1)}
+.stage img.on{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{all:unset;box-sizing:border-box;border:1.5px dotted rgba(247,246,242,.8);border-radius:800px;padding:10px 18px;font:500 15px/1.3 var(--body);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.chips button[aria-pressed=true]{background:var(--wh);color:#070607;border-style:solid;border-color:var(--wh)}
+.chips button:focus-visible{outline:3px solid var(--lemon)}
+.say{font:500 clamp(20px,2.1vw,28px)/1.5 var(--body);margin:0}
+.say small{display:block;font:500 15px/1.4 var(--body);opacity:.8;margin-bottom:8px}
+.say a{color:var(--lemon);font-size:16px}
+@media(max-width:860px){.cats{padding-block:96px}.cg{grid-template-columns:1fr}.cl{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.cb,.cb.on{flex:0 0 auto;scroll-snap-align:start;flex-direction:row;padding:14px 20px;border-radius:800px;font-size:22px;min-height:52px}.cb.on{background:var(--ink);color:var(--bg)}.cb.on .t{font-size:22px}.cb.on .ds,.cb.on .bg2{display:none}.story{min-height:0;border-radius:32px}}
+</style>
+<section class="cats box" id="work" aria-labelledby="ct">
+  <h2 class="h2" id="ct" data-r>งานที่ผมลงมือ<br>ไม่ใช่แค่ไปร่วม</h2>
+  <div class="hrow"><span class="hint"><i></i>เลือกหมวดทางซ้าย หรือแตะชื่อผลงานในแผงม่วง · ถ้าไม่แตะ ผลงานจะเปลี่ยนเองทุก 5 วินาที</span></div>
+  <div class="cg">
+    <div class="cl" id="cl" role="tablist" aria-label="หมวดผลงาน"></div>
+    <div class="story" id="story"><div class="stage" id="stage"></div><div class="sbar"><div class="chips" id="chips"></div><button class="ap" id="ap" type="button" aria-pressed="true"></button></div><p class="say" id="say" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<style>
+.vid{padding-block:120px 160px}
+.vg{max-width:1166px;margin:80px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vc{background:var(--panel);border-radius:40px;padding:16px 16px 28px}
+.vc video{width:100%;aspect-ratio:16/9;border-radius:28px;background:#070607}
+.vc h3{font:800 30px/1 var(--disp);margin:22px 16px 6px}.vc p{margin:0 16px;color:var(--soft)}
+.win{max-width:1166px;margin:80px auto 16px;background:var(--or);color:var(--wh);border-radius:40px;padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden}
+.wl{display:inline-block;background:#070607;color:var(--wh);padding:8px 16px;border-radius:800px;font:500 15px/1.2 var(--body)}
+.wbig{font:900 clamp(110px,17vw,250px)/.84 var(--disp);margin:24px 0 20px;color:#070607}.wbig span{color:var(--wh)}
+.win p{margin:0;font-size:18px;max-width:440px}.win .wn{margin-top:14px;font-size:15px;opacity:.9}
+.wv{background:#070607!important;border-radius:44px!important;padding:12px!important;width:min(400px,34vw);box-shadow:16px 16px 0 #070607}
+.wv video{aspect-ratio:9/16!important;border-radius:34px!important;height:auto;max-height:78vh;object-fit:cover}
+.wv .snd{left:28px;top:28px}
+@media(max-width:860px){.vid{padding-block:72px 96px}.vg{grid-template-columns:1fr}.win{grid-template-columns:1fr;border-radius:32px}.wv{width:100%;max-width:420px;justify-self:center;box-shadow:10px 10px 0 #070607}.wbig{font-size:clamp(96px,30vw,150px)}}
+</style>
+<section class="vid box" id="video" aria-labelledby="vt">
+  <h2 class="h2" id="vt" data-r>คลิปที่ผมตัดต่อเอง<br>ทุกเฟรม</h2>
+  <div class="hrow"><span class="hint"><i></i>วิดีโอทุกคลิปเล่นเองแบบปิดเสียง · กดปุ่ม “เปิดเสียง” บนคลิปเพื่อฟัง</span></div>
+  <div class="win" id="win">
+    <div class="wt"><span class="wl">รางวัลชนะเลิศ · VDO แนะนำหลักสูตร</span><h3 class="wbig">ชนะ<br>เลิศ<span>.</span></h3><p>คลิปแนะนำสาขาศิลปศึกษาที่ได้ที่หนึ่งของคณะ ผมทำเองตั้งแต่สตอรี่บอร์ด วางฉาก ถ่ายทำ จนถึงตัดต่อ</p><p class="wn">ยาว 59 วินาที · กด “เปิดเสียง” บนคลิปเพื่อฟัง</p></div>
+    <div class="vc wv"><button class="snd" type="button">เปิดเสียง</button><video controls muted loop playsinline preload="metadata" poster="img/poster_win.jpg"><source src="vid/win.mp4" type="video/mp4"></video></div>
+  </div>
+  <div class="vg">
+    <article class="vc" data-r><button class="snd" type="button">เปิดเสียง</button><video controls muted loop playsinline preload="metadata" poster="img/poster_y2.jpg"><source src="vid/promo_y2.mp4" type="video/mp4"></video><h3>คลิปโปรโมทสาขา · ปี 2</h3><p>ตัดต่อเองทั้งหมด · 2 นาที</p></article>
+    <article class="vc" data-r><button class="snd" type="button">เปิดเสียง</button><video controls muted loop playsinline preload="metadata" poster="img/poster_y3.jpg"><source src="vid/promo_y3.mp4" type="video/mp4"></video><h3>คลิปเปิดตัวสาขา · ปี 3</h3><p>ตัดต่อเองทั้งหมด · 1 นาที 24 วินาที</p></article>
+  </div>
+  
+</section>
+
+<style>
+.rail{padding-block:120px 160px}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.rh .h2{text-align:left}
+.cc{display:flex;align-items:center;width:107px;height:56px;border:1.5px dotted var(--ink);border-radius:800px;padding:0 4px}
+.cc button{all:unset;width:48px;height:48px;display:grid;place-items:center;cursor:pointer;border-radius:800px}
+.cc button:focus-visible{outline:3px solid var(--vi)}
+.cc i{width:0;height:28px;border-left:1.5px dotted var(--ink)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:6px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.rc{flex:0 0 min(400px,84vw);scroll-snap-align:start;background:var(--panel);border-radius:40px;padding:16px 16px 28px}
+.rc .im{border-radius:28px;overflow:hidden;background:var(--or);aspect-ratio:4/3}
+.rc img{width:100%;height:100%;object-fit:cover}
+.rc .lab{display:inline-block;background:var(--lemon);color:#070607;padding:6px 12px;border-radius:24px;font:500 13px/1.25 var(--body);margin:20px 12px 12px}
+.rc h3{font:800 28px/1.02 var(--disp);margin:0 12px 10px}
+.rc p{margin:0 12px;font-size:15px}.rc small{display:block;margin:10px 12px 0;color:var(--soft)}
+@media(max-width:860px){.rail{padding-block:72px 96px}.track{margin-top:40px}}
+</style>
+<section class="rail box" aria-labelledby="rt">
+  <div class="rh"><h2 class="h2" id="rt" data-r>นอกตำรา<br>นอกห้องเรียน</h2><div class="cc"><button id="rp" aria-label="ก่อนหน้า"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><i></i><button id="rn" aria-label="ถัดไป"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+  <div style="margin-top:24px"><span class="hint"><i></i>การ์ดเลื่อนเอง · ลาก ปัด หรือกดลูกศรเพื่อดูเอง</span></div>
+  <div class="track" id="track" tabindex="0" aria-label="การ์ดเลื่อนข้าง"></div>
+</section>
+
+<style>
+.lead{padding-block:120px 160px}
+.col{max-width:938px;margin:80px auto 0;display:grid;gap:16px}
+.tbar{background:var(--panel);border-radius:40px 40px 12px 12px;padding:28px 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.tbar b{font:800 32px/1 var(--disp);letter-spacing:.02em}.tbar span{color:var(--soft)}
+.mx{background:var(--panel);border-radius:12px 12px 40px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mx div{padding:28px 40px;border-top:1.5px dotted var(--soft)}
+.mx div:nth-child(odd){border-right:1.5px dotted var(--soft)}
+.mx div:nth-child(-n+2){border-top:0}
+.mx em{font:800 40px/1 var(--disp);font-style:normal;color:var(--or)}
+.mx strong{display:block;font:700 18px/1.35 var(--body);margin:10px 0 4px}.mx span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.lead{padding-block:72px 96px}.mx{grid-template-columns:1fr}.mx div{border-right:0!important;padding:24px 28px}.mx div:nth-child(2){border-top:1.5px dotted var(--soft)}.tbar{padding:24px 28px}}
+</style>
+<section class="lead box dots" id="lead" aria-labelledby="lt">
+  <h2 class="h2" id="lt" data-r>ผู้นำทุกปี<br>บทใหญ่ขึ้นทุกปี</h2>
+  <div class="col">
+    <div class="tbar" data-r><b>บทบาทที่ผมรับผิดชอบ</b><span>2566 – ปัจจุบัน</span></div>
+    <div class="mx" data-r>
+      <div><em>2569</em><strong>ประธานสาขาวิชาศิลปศึกษา</strong><span>ดูแลนักศึกษาทั้งสาขา · จัดงานรวมรุ่นราว 90 คน</span></div>
+      <div><em>2569</em><strong>ประธานโครงการนิทรรศการ ECHO</strong><span>นำกรรมการราว 9 คน · ผู้ชมกว่า 300 คน</span></div>
+      <div><em>2569–71</em><strong>หัวหน้าสำนักสื่อสาร ส.น.ท. (TMSA)</strong><span>ทำทุกโพสต์ประชาสัมพันธ์ของสมาคมระดับประเทศในวาระนี้</span></div>
+      <div><em>2567</em><strong>ประธานโครงการรับน้องสาขา</strong><span>ให้พี่น้องในสาขารู้จักและสื่อสารกันได้จริง</span></div>
+      <div><em>2566–67</em><strong>ประธานฝ่ายศิลปะและวัฒนธรรม สโมสรฯ</strong><span>รับผิดชอบ EDU Carnival 2024 และเวที START EDU</span></div>
+      <div><em>2566–68</em><strong>ประธานชั้นปี ปี 1–3</strong><span>ผู้รับผิดชอบ MC of EDU และวันเด็กแห่งชาติ 2567</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.end{padding:56px clamp(16px,3.9vw,56px)}
+.eg{display:grid;grid-template-columns:minmax(0,664fr) minmax(0,648fr);gap:16px;max-width:1328px;margin:0 auto}
+.stmt{background:#070607;color:var(--wh);border-radius:40px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:285px}
+.stmt .wm{font:900 44px/1 var(--disp);color:var(--or)}
+.stmt h2{font:800 clamp(32px,3vw,40px)/1.05 var(--disp);margin:0 0 24px;max-width:520px}
+.rs{display:grid;gap:16px}
+.soc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.soc a{aspect-ratio:1;border-radius:50%;background:var(--or);color:var(--wh);display:grid;place-items:center;text-decoration:none;max-width:96px;width:100%;justify-self:center;transition:transform .2s}
+.soc a:hover{transform:translateY(-3px)}
+.soc svg{width:42%;height:42%}
+.ut{background:var(--panel);border-radius:40px;padding:28px 40px}
+.ut .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 0}
+.ut .row+.row{border-top:1.5px dotted var(--soft)}
+.ut b{font-weight:700}.ut span{color:var(--soft)}
+@media(max-width:860px){.eg{grid-template-columns:1fr}.ut{padding:24px 28px}.stmt{padding:32px 28px}}
+</style>
+<footer class="end dots" id="contact">
+  <div class="eg">
+    <div class="stmt" data-r><div class="wm">ron.</div><div><h2>ศิลปะที่ดีไม่ได้จบที่ผนัง มันต้องกลับไปหาคน</h2><a class="btn" href="https://line.me/ti/p/7JNPhJCC37">ทัก Line คุยกับผม</a></div></div>
+    <div class="rs">
+      <div class="soc" data-r>
+        <a href="https://www.facebook.com/ku.xi.mrxn.da.cu.da" aria-label="Facebook" data-l="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9H17l.5-4h-4V9c0-.6.4-1 1-1Z"/></svg></a>
+        <a href="https://www.instagram.com/kuimm._" aria-label="Instagram" data-l="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6ZM17.6 5a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Z"/></svg></a>
+        <a href="https://line.me/ti/p/7JNPhJCC37" aria-label="Line" data-l="Line"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.2-6.1C21.6 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Z"/></svg></a>
+        <a href="https://www.tiktok.com/@imrondachuda" aria-label="TikTok" data-l="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 1 0 5.4 6.2V8.6a7.8 7.8 0 0 0 4.5 1.4V6.7a4.5 4.5 0 0 1-4.5-4.7Z"/></svg></a>
+        <a href="#top" aria-label="กลับด้านบน" data-l="ขึ้นบนสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+      </div>
+      <div class="ut" data-r>
+        <div class="row"><b>โทร</b><span>062-038-6947</span></div>
+        <div class="row"><b>ที่อยู่</b><span>เบตง ยะลา · เรียนที่ ม.อ. ปัตตานี</span></div>
+        <div class="row"><b>พอร์ตโฟลิโอ</b><span>นายกูอิมรอน ดาจูดา · วันครู 2570</span></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* gray halftone atmosphere */
+(()=>{let c="";for(let y=12;y<800;y+=24)for(let x=12;x<1200;x+=24){const e=.5+.5*Math.sin(x/170+y/240)*Math.cos(y/130-x/400);const r=(3+e*8).toFixed(1);c+=`<circle cx="${x}" cy="${y}" r="${r}"/>`}
+ const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+ const f=dark?"rgba(239,238,233,.05)":"rgba(7,6,7,.06)";
+ document.documentElement.style.setProperty("--dotsvg",`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' fill='${f}'>${c}</svg>`)}")`)})();
+
+/* chromatic halftone poster */
+(()=>{const cv=document.getElementById("ht"),ctx=cv.getContext("2d");let W=0,H=0,G=12,t=0,run=false,raf=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);G=W<700?11:12;draw()};
+ const draw=()=>{ctx.fillStyle="#524ae9";ctx.fillRect(0,0,W,H);ctx.fillStyle="#fc5000";ctx.beginPath();
+  for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){const nx=x/W,ny=y/H;
+   const v=.5+.5*Math.sin(nx*7.2+t*.9+Math.sin(ny*3.1+t*.5)*1.6)*Math.cos(ny*5.4-t*.6+nx*2);
+   const w=Math.max(0,Math.min(1,v*1.35-.12+.25*Math.sin((nx+ny)*4-t)));const r=w*G*.5;
+   if(r>.4){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.283)}}
+  ctx.fill()};
+ const loop=()=>{t+=.012;draw();raf=run?requestAnimationFrame(loop):0};
+ new ResizeObserver(size).observe(cv);
+ if(!reduce)new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);})();
+
+/* categories */
+const CAT=[
+ {t:"นิทรรศการ",d:"นิทรรศการคือห้องเรียนที่เปิดให้ทุกคน ผมนำทีมจัดเองและต่อยอดให้คนนอกได้ลงมือ",items:[
+  {l:"ECHO",img:"echo_hero",m:"ประธานโครงการ · 2569 · สถาบันกัลยาณิวัฒนา ม.อ. ปัตตานี",s:"30 ศิลปิน 90 ชิ้นงาน ผู้ชมกว่า 300 คน ผมดูแลตั้งแต่เขียนโครงการ บริหารกรรมการ 9 คน จนถึงวันเปิดงาน",a:["ดูสูจิบัตรออนไลน์ →","https://scanned.page/hBlDX4"]},
+  {l:"ทีม ECHO",img:"echo2",m:"นำทีม 30 คน",s:"เปลี่ยนผลงานของเพื่อนทั้งรุ่นให้เป็น “เสียงสะท้อนตัวตนนักศึกษา” ในพื้นที่ที่คนนอกเดินเข้ามาดูได้"},
+  {l:"เพ้นท์หิน",img:"painthin",m:"วิทยากร · ต้อนรับโรงเรียนตันหยงมัส",s:"นิทรรศการไม่ได้จบที่ผนัง ผมสอนนักเรียนเพ้นท์หินลงมือเอง ให้เห็นว่าศิลปะเป็นทางเลือกที่เรียนต่อได้จริง"},
+  {l:"The 20 Roots",img:"roots2",m:"ตากล้อง · 26 ก.พ.–19 มี.ค. 2568",s:"บันทึกนิทรรศการศิลปนิพนธ์ของรุ่นพี่ เห็นกระบวนการจัดงานจริงก่อนเป็นประธาน ECHO ปีถัดมา"},
+  {l:"เทศกาลศิลปะ",img:"ken2",m:"Kenduri Seni Patani 2024 · Pattani Decoded 2026",s:"ลงพื้นที่ศึกษางานภาพพิมพ์และงานจัดวางขนาดใหญ่ ได้แรงบันดาลใจไปจัด ECHO และรู้จักเครือข่ายศิลปินในพื้นที่"}]},
+ {t:"ศิลปนิพนธ์",d:"ให้วัสดุเล่าเรื่องแทนคำพูด สื่อประสม 3 ชิ้น สะท้อนผลกระทบของสงครามปาเลสไตน์",items:[
+  {l:"ภาพรวม 3 ชิ้น",img:"thesis_wide",m:"สื่อประสมกึ่งนามธรรม · 180 × 90 ซม. · 2569",s:"ดิน แผ่นสังกะสี กระดานไม้ สีอะคริลิก ถ้าคนที่มาดูได้ตระหนักแม้ครู่เดียว ผมถือว่างานนี้สำเร็จแล้ว"},
+  {l:"สามชิ้น สามเรื่อง",img:"thesis",m:"เสี่ยงทาย · หลงเหลือ · แรกเกิด",s:"ลูกเต๋าที่ทุกหน้าเป็นระเบิดมือ · แผนที่ปาเลสไตน์บนดินแตกร้าว · รูปทรงปืนที่บรรจุขวดนมเปื้อนสีแดง"},
+  {l:"วัสดุ",img:"thesis_close",m:"ดินเร่งความร้อน · สังกะสีตัดดัด",s:"ดินที่เร่งความร้อนจนแตกร้าวแทนแผ่นดินที่ถูกทำลาย แผ่นสังกะสีที่ถูกตัดและดัดแทนบ้านที่พังลง"},
+  {l:"สิ่งที่ผมได้",img:"thesis_me",m:"ผู้สร้างสรรค์ · โปรเจกต์จบ",s:"แปลงข้อมูลด้านมนุษยธรรมเป็นแบบร่าง ทดลองวัสดุจริง และเรียนรู้ว่าศิลปะเป็นเสียงให้ประเด็นที่คนมองข้ามได้"}]},
+ {t:"จับต้องได้",d:"ศิลปะที่ใครก็ลงมือได้ ตั้งแต่บูธสกรีนลาย จนถึงฉากเวทีขนาดใหญ่",items:[
+  {l:"บูธซิลค์สกรีน",img:"silk",m:"ผู้ริเริ่มและจัดบูธ · ตลาดแสงเทียน · 2568",s:"ต่อยอดเทคนิคที่ศึกษาเอง เป็นบูธให้คนทั่วไปลงมือสกรีนลายจริง"},
+  {l:"EDU Carnival",img:"carn1",m:"หัวหน้าทีมฝ่ายศิลปะ สโมสรนักศึกษา · 29 ก.ย. 2567",s:"นำทีมสร้างภาพลักษณ์ทั้งงาน ตั้งแต่ออกแบบป้ายจนถึงตกแต่งสถานที่และซุ้ม"},
+  {l:"เวที NICE 2025",img:"nice",m:"ทีมร่วมจัดสร้างเวที · 22–23 พ.ค. 2568",s:"ตัดไม้ ประกอบโครงฉาก ขนฉากใหญ่เข้าศูนย์ประชุม ได้เรียนงานช่างสเกลใหญ่และ Projection Mapping"},
+  {l:"เวที START EDU",img:"foam",m:"ผู้ออกแบบและนำทีมสร้างเวที",s:"ออกแบบเวที นำทีมขึ้นงานโฟม และติดตั้งจนเสร็จบนเวทีหอประชุม"},
+  {l:"รีเพ้นท์รถ",img:"car",m:"งานธีสิสรุ่นพี่ คณะวิทยาการสื่อสาร",s:"เปลี่ยนโมเดลรถเหล็กสีทองเป็นแท็กซี่ตามแบบ ลอกสี แยกชิ้น แล้วลงสีใหม่ด้วยมือ"}]},
+ {t:"หน้าห้องเรียน",d:"จากคนนั่งดู สู่คนที่ยืนสอนเอง บนเวทีและในห้องเรียนจริง",items:[
+  {l:"วิทยากร ม.1",img:"lect2",m:"19 พ.ย. 2568 · โรงเรียนหาดใหญ่วิทยาคาร",s:"กลับไปสอนโรงเรียนเก่า ศิลปะบูรณาการประวัติศาสตร์ “รหัสศิลป์ ดินแดนโบราณ” ให้ ม.1 ทั้ง 5 ห้อง"},
+  {l:"Teaching Star",img:"ts",m:"ผู้เข้าประกวดการสอน 2025 และ 2026",s:"ฝึกออกแบบแผนบูรณาการ ใช้เกมและ Active Learning แล้วนำไปใช้จริงตอนฝึกสอน ป.5"},
+  {l:"ถักทอรักผ้าไทย",img:"jic",m:"นักเรียนจำลอง · 27 ม.ค. 2567",s:"ปีแรกผมนั่งเป็นนักเรียนจำลอง ปีต่อมาขึ้นเวทีเดียวกันในฐานะผู้เข้าประกวด"},
+  {l:"พิธีกร",img:"mc",m:"9 ก.ย. 2567 · หอศิลป์ภาคใต้",s:"พิธีกรพิธีเปิดนิทรรศการสีน้ำของ รศ.ชัยวัฒน์ ผดุงพงษ์ ต่อหน้าผู้บริหารคณะ"}]},
+ {t:"งานอาสา",d:"งานที่ทิ้งศิลปะไว้ให้คนใช้ต่อ หลังพวกเราเก็บของกลับบ้านแล้ว",items:[
+  {l:"ค่ายแบ่งปันรอยยิ้ม",img:"wall1",m:"หัวหน้าฝ่ายศิลป์ของค่าย · ส.ค. 2567",s:"ออกแบบและนำทีมระบายสีผนังโรงเรียน ค่ายจบไปแล้ว แต่ผนังยังอยู่ให้นักเรียนเห็นทุกวัน"},
+  {l:"วันเด็ก 2569",img:"kids2",m:"หัวหน้าทีมร่วมจัด · โรงเรียนบ้านบางปลาหมอ",s:"นำทีมออกแบบบูธเรียนรู้ผ่านศิลปะ 3 บูธ เปลี่ยนวันเด็กจากงานแจกของเป็นวันที่เด็กได้ลงมือทำ"},
+  {l:"สื่อ BBL",img:"bbl",m:"ร่วมกับสโมสรโรตารี่ปัตตานี",s:"วาดตัวอักษร A–Z บนทางเดินโรงเรียนบ้านดอนเค็ด ให้เด็กเดินเล่นแล้วได้ฝึกภาษา"},
+  {l:"ค่าย MYB",img:"myb2",m:"ทีมสื่อ · 5–7 ธ.ค. 2568",s:"ถ่ายทำและตัดต่อวิดีโอให้ค่ายแนะแนวสายวิทย์สุขภาพ สำหรับนักเรียนมุสลิม ม.ปลายทั่วประเทศ"}]}];
+const cl=document.getElementById("cl"),stage=document.getElementById("stage"),chips=document.getElementById("chips"),say=document.getElementById("say");
+const icon=`<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="#f7f6f2"><circle cx="6" cy="6" r="2.4"/><circle cx="15" cy="6" r="2.4"/><circle cx="24" cy="6" r="2.4"/><circle cx="6" cy="15" r="2.4"/><circle cx="15" cy="15" r="4"/><circle cx="24" cy="15" r="2.4"/><circle cx="6" cy="24" r="2.4"/><circle cx="15" cy="24" r="2.4"/><circle cx="24" cy="24" r="2.4"/></g></svg>`;
+cl.innerHTML=CAT.map((c,i)=>`<button class="cb" role="tab" aria-selected="false" data-i="${i}"><span class="bg2">${icon}</span><span class="t">${esc(c.t)}</span><span class="ds">${esc(c.d)}</span></button>`).join("");
+let cur=-1,ci=0,auto=true,t0=performance.now(),vis=false;
+const AP=document.getElementById("ap"),storyEl=document.getElementById("story");
+const apTxt=()=>{AP.setAttribute("aria-pressed",auto);AP.innerHTML=auto?'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>หยุดเล่นอัตโนมัติ':'<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"/></svg>เล่นอัตโนมัติต่อ'};
+AP.addEventListener("click",()=>{auto=!auto;t0=performance.now();apTxt()});apTxt();
+const showItem=(c,i)=>{const it=CAT[c].items[i];ci=i;t0=performance.now();
+  stage.querySelectorAll("img").forEach((m,j)=>m.classList.toggle("on",j===i));
+  const cnt=stage.querySelector(".cnt");if(cnt)cnt.textContent=`${i+1}/${CAT[c].items.length}`;
+  chips.querySelectorAll("button").forEach((b,j)=>{b.setAttribute("aria-pressed",j===i);b.style.setProperty("--p",0)});
+  say.innerHTML=`<small>${esc(it.m)}</small>${esc(it.s)}${it.a?` <a href="${it.a[1]}">${esc(it.a[0])}</a>`:""}`;
+  if(window.gsap&&!reduce)gsap.fromTo(say,{opacity:0,y:14},{opacity:1,y:0,duration:.45,ease:"power2.out"})};
+const showCat=(c,item=0)=>{if(c!==cur){cur=c;
+  cl.querySelectorAll(".cb").forEach((b,j)=>{b.classList.toggle("on",j===c);b.setAttribute("aria-selected",j===c)});
+  const its=CAT[c].items;
+  stage.innerHTML=`<span class="cnt"></span>`+its.map((it,j)=>`<img src="img/${it.img}.jpg" alt="${esc(it.l)}" class="${j?"":"on"}" ${j?'loading="lazy"':""}>`).join("");
+  chips.innerHTML=its.map((it,j)=>`<button type="button" aria-pressed="${!j}">${esc(it.l)}</button>`).join("");
+  chips.querySelectorAll("button").forEach((b,j)=>b.addEventListener("click",()=>{auto=false;apTxt();showItem(c,j)}));
+  if(innerWidth<=860){const b=cl.children[c];cl.scrollTo({left:b.offsetLeft-16,behavior:"smooth"})}
+  if(window.gsap&&!reduce)gsap.fromTo(stage,{clipPath:"inset(0 0 100% 0 round 24px)"},{clipPath:"inset(0 0 0% 0 round 24px)",duration:.8,ease:"power4.out"})}
+  showItem(c,item)};
+cl.querySelectorAll(".cb").forEach(b=>b.addEventListener("click",()=>{auto=false;apTxt();showCat(+b.dataset.i)}));
+showCat(0);
+new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(storyEl);
+let last=performance.now();
+const tick=now=>{const dt=now-last;last=now;
+  if(auto){if(!vis)t0+=dt;else{const p=(now-t0)/5000,ch=chips.children[ci];if(ch)ch.style.setProperty("--p",Math.min(p,1));
+    if(p>=1){const n=CAT[cur].items.length;ci+1<n?showItem(cur,ci+1):showCat((cur+1)%CAT.length)}}}
+  requestAnimationFrame(tick)};
+if(!reduce)requestAnimationFrame(tick);else{auto=false;apTxt()}
+
+/* ticker */
+const flat=[];CAT.forEach((c,ci2)=>c.items.forEach((it,ii)=>flat.push({c:ci2,i:ii,it,cat:c.t})));
+const tk=document.getElementById("tkt");
+const card=f=>`<button class="tc" type="button" data-c="${f.c}" data-i="${f.i}"><img src="img/${f.it.img}.jpg" alt="" loading="lazy"><span>${esc(f.cat)}</span><b>${esc(f.it.l)}</b><em>แตะเพื่อดูเรื่องเต็ม →</em></button>`;
+tk.innerHTML=flat.map(card).join("")+flat.map(card).join("");
+tk.querySelectorAll(".tc").forEach((b,k)=>{if(k>=flat.length){b.setAttribute("tabindex","-1");b.setAttribute("aria-hidden","true")}
+  b.addEventListener("click",()=>{auto=false;apTxt();showCat(+b.dataset.c,+b.dataset.i);const t=document.getElementById("work");
+    if(window.__lenis)window.__lenis.scrollTo(t,{offset:-20,duration:1.4});else t.scrollIntoView({behavior:"smooth"})})});
+
+/* rail: auto-run */
+const RAIL=[
+ {img:"bali0",lab:"ทริปศิลปะ",h:"เก็บเงินเอง ไปเปิดโลกที่บาหลี",p:"ศิลปะฮินดูใช้ประตูหินกับลายกนก งานของมุสลิมใช้ฝีมือแกะแบบเดียวกันแต่เป็นลายดอกไม้ ความเชื่อกำหนดลวดลาย",s:"ทุนจากงานเสริม · หลังจบ ECHO"},
+ {img:"bali1",lab:"ลวดลาย",h:"ประตูลวดลายพรรณพฤกษาในชุมชนมุสลิม",p:"หลักฐานว่าฝีมือและวัสดุเป็นของท้องถิ่น ไม่ต่างจากบ้านเราที่ปัตตานี",s:"บาหลี · อินโดนีเซีย"},
+ {img:"rob",lab:"พัฒนาตนเอง",h:"ค่ายร็อบบานีย์ รุ่นที่ 16",p:"8 วันที่ขัดเกลาผมมากที่สุด เรียนบทบาทผู้นำที่ทำงานศาสนาและดะวะฮฺให้เยาวชนไทย พัฒนาตัวเองแล้วไม่ลืมพัฒนาสังคม",s:"11–18 มิ.ย. 2569 · กรุงเทพฯ"},
+ {img:"tmsa_ig",lab:"สื่อสารองค์กร",h:"ผู้สื่อสารของ ส.น.ท. ระดับประเทศ",p:"ดูแลวิดีโอ กราฟิก และทุกโพสต์ประชาสัมพันธ์ ถึงนักศึกษาทั่วประเทศผ่านเพจที่มีผู้ติดตามเกือบ 2,000 คน",s:"วาระ 2569–2571"},
+ {img:"flags",lab:"ภาพถ่าย",h:"ภาพสารคดี งานชุมนุมเพื่อปาเลสไตน์",p:"มุมกล้องต่ำให้ธงเป็นจุดเด่น รอแสงเย็นให้ภาพเล่าเรื่องในเฟรมเดียว",s:"ตากล้อง · ปัตตานี"},
+ {img:"camp",lab:"ทีม",h:"ค่ายแบ่งปันรอยยิ้ม ครั้งที่ 10",p:"ทีมที่ทำให้ผนังโรงเรียนกลายเป็นงานศิลปะที่อยู่ต่อหลังค่ายจบ",s:"ส.ค. 2567"}];
+const tr=document.getElementById("track");
+const rc=(r,dup)=>`<article class="rc"${dup?' aria-hidden="true"':""}><div class="im"><img src="img/${r.img}.jpg" alt="${dup?"":esc(r.h)}" loading="lazy"></div><span class="lab">${esc(r.lab)}</span><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p><small>${esc(r.s)}</small></article>`;
+tr.innerHTML=RAIL.map(r=>rc(r,0)).join("")+RAIL.map(r=>rc(r,1)).join("");
+let rx=0,hold=0,hov=false,rvis=false;
+const half=()=>tr.children[RAIL.length].offsetLeft-tr.children[0].offsetLeft;
+const step=d=>{hold=performance.now()+3500;const w=tr.querySelector(".rc").getBoundingClientRect().width+16;let t=tr.scrollLeft+d*w;const h=half();if(t<0){tr.scrollLeft+=h;t+=h}tr.scrollTo({left:t,behavior:"smooth"})};
+document.getElementById("rp").addEventListener("click",()=>step(-1));
+document.getElementById("rn").addEventListener("click",()=>step(1));
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+["pointerdown","touchstart","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{hold=performance.now()+3500},{passive:true}));
+if(matchMedia("(pointer:fine)").matches){tr.addEventListener("mouseenter",()=>hov=true);tr.addEventListener("mouseleave",()=>hov=false)}
+new IntersectionObserver(es=>{rvis=es[0].isIntersecting}).observe(tr);
+let rl=performance.now();
+const rloop=now=>{const dt=Math.min(now-rl,50);rl=now;
+  if(rvis&&!hov&&now>hold){rx+=dt*.045;const h=half();if(rx>=h)rx-=h;tr.scrollLeft=rx}else{rx=tr.scrollLeft;const h=half();if(rx>=h){rx-=h;tr.scrollLeft=rx}}
+  requestAnimationFrame(rloop)};
+if(!reduce)requestAnimationFrame(rloop);
+
+/* videos: autoplay muted while visible */
+document.querySelectorAll(".vc").forEach(vc=>{const v=vc.querySelector("video"),b=vc.querySelector(".snd");
+  b.addEventListener("click",()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});b.textContent=v.muted?"เปิดเสียง":"ปิดเสียง"});
+  v.addEventListener("volumechange",()=>{b.textContent=v.muted?"เปิดเสียง":"ปิดเสียง"});
+  new IntersectionObserver(es=>{if(es[0].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.35}).observe(v)});
+
+/* progress + nav */
+const nav=document.getElementById("nav"),prog=document.getElementById("prog");
+const onS=()=>{nav.classList.toggle("sm",scrollY>120);const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+addEventListener("scroll",onS,{passive:true});onS();
+
+/* tunnel cards */
+const TUN=["echo_hero","thesis_wide","silk","nice","mascot","lect2","wall1","kids2","bali0","ts","carn1","roots2","painthin","flags"];
+const tcs=document.getElementById("tcs");
+tcs.innerHTML=TUN.map(n=>`<div class="tcd"><img src="img/${n}.jpg" alt="" loading="lazy"></div>`).join("");
+
+/* intro + motion */
+const intro=document.getElementById("intro");
+const heroIn=()=>{if(!window.gsap)return;
+  gsap.from(".pk1 small",{y:30,opacity:0,duration:.7,ease:"power3.out"});
+  gsap.from(".pk1 h1",{yPercent:60,rotationX:-70,transformPerspective:900,transformOrigin:"50% 100%",opacity:0,duration:1.1,ease:"power4.out"});
+  gsap.from("#ht",{scale:1.25,rotation:-4,opacity:0,duration:1.4,ease:"power4.out"});
+  gsap.from(".pk2",{x:120,opacity:0,duration:1,delay:.25,ease:"power4.out"});
+  gsap.from(".nav",{y:-80,opacity:0,duration:.9,delay:.2,ease:"power4.out"});
+  gsap.from(".tc",{x:300,opacity:0,stagger:.05,duration:1,delay:.35,ease:"power4.out"})};
+if(!window.gsap||!window.ScrollTrigger||reduce){intro.remove();document.getElementById("tun").classList.add("no3d")}
+else{
+ gsap.registerPlugin(ScrollTrigger);
+ intro.style.animation="none";
+ const html=document.documentElement;html.style.overflow="hidden";
+ let lenis=null;
+ if(window.Lenis&&matchMedia("(pointer:fine)").matches){lenis=new Lenis({lerp:.1});window.__lenis=lenis;lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-20,duration:1.3})}}));}
+ const ws=gsap.utils.toArray("#intro .iw span"),lastW=ws.pop(),cnt={v:0};
+ gsap.set(lastW,{opacity:0});
+ const tl=gsap.timeline({onComplete:()=>{intro.remove();html.style.overflow="";if(lenis)lenis.start();ScrollTrigger.refresh()}});
+ tl.from("#intro .ib",{scale:.4,rotation:-12,opacity:0,duration:2.2,ease:"power2.out"},0)
+   .to(cnt,{v:100,duration:2.1,ease:"power1.inOut",onUpdate:()=>{document.getElementById("icn").textContent=String(Math.round(cnt.v)).padStart(2,"0")}},0);
+ ws.forEach((w,k)=>{tl.fromTo(w,{opacity:0,scale:1.6,yPercent:-40,rotationX:60,transformPerspective:800},{opacity:1,scale:1,yPercent:-50,rotationX:0,duration:.26,ease:"power3.out"},.15+k*.4)
+   .to(w,{opacity:0,scale:.7,yPercent:-60,duration:.16,ease:"power2.in"},.15+k*.4+.3)});
+ tl.fromTo(lastW,{opacity:0,scale:3.2},{opacity:1,scale:1,yPercent:-50,duration:.6,ease:"back.out(2)"},1.75)
+   .to("#intro .ic",{opacity:0,duration:.3},2.3)
+   .to(intro,{clipPath:"circle(0% at 50% 50%)",duration:.9,ease:"power4.inOut"},2.45)
+   .add(heroIn,2.65);
+ gsap.set(intro,{clipPath:"circle(150% at 50% 50%)"});
+ intro.addEventListener("click",()=>tl.progress(1));
+ addEventListener("keydown",function sk(){if(intro.isConnected)tl.progress(1);removeEventListener("keydown",sk)});
+
+ /* parallax hero */
+ gsap.to("#ht",{yPercent:14,scale:1.06,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+ gsap.to(".pk1 h1",{yPercent:-30,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+
+ /* 3D tunnel */
+ const cards=gsap.utils.toArray(".tcd"),mob=innerWidth<700;
+ const P=cards.map((c,k)=>{const side=k%2?1:-1,rx=(mob?26:22)+((k*37)%(mob?14:20)),ry=((k*53)%60)-30;return{x:side*rx,y:ry,z0:-3400+k*230,r:((k*29)%30)-15}});
+ const place=p=>cards.forEach((c,k)=>{const q=P[k],z=q.z0+p*3800;let o=z<-3000?0:z<-2400?(z+3000)/600:z>500?Math.max(0,1-(z-500)/350):1;
+   c.style.opacity=o;c.style.transform=`translate3d(${q.x}vw,${q.y}vh,${z}px) rotate(${q.r}deg) rotateY(${-q.x*.6}deg)`});
+ place(0);
+ ScrollTrigger.create({trigger:".tun",start:"top top",end:mob?"+=160%":"+=220%",pin:".tv",scrub:true,onUpdate:st=>place(st.progress)});
+ gsap.fromTo(".tv .mani",{scale:.62},{scale:1.04,ease:"none",scrollTrigger:{trigger:".tun",start:"top top",end:mob?"+=160%":"+=220%",scrub:true}});
+
+ /* directional entrances */
+ const fx=(sel,from,trig,extra={})=>{const {stag=0,...ex}=extra;gsap.utils.toArray(sel).forEach((el,k)=>{el.dataset.fx=1;const f=typeof from==="function"?from(k,el):from;
+   gsap.from(el,{...f,transformPerspective:1100,duration:1.1,ease:"power4.out",...ex,scrollTrigger:{trigger:trig?document.querySelector(trig):el,start:"top 86%"},delay:stag*k})})};
+ fx(".h2",{yPercent:50,rotationX:-75,transformOrigin:"50% 100%",opacity:0});
+ fx(".proof .sub",{y:30,opacity:0});
+ fx(".prow .pc",{rotationX:-95,y:80,transformOrigin:"50% 100%",opacity:0},".prow",{stag:.12});
+ fx(".marks",{scaleX:.4,opacity:0});
+ fx(".pair .fc",(k,el)=>({x:el.closest(".rev")?180:-180,rotationY:el.closest(".rev")?-35:35,opacity:0}));
+ fx(".pair .art",(k,el)=>({x:el.closest(".rev")?-220:220,z:-300,rotationY:el.closest(".rev")?40:-40,opacity:0}));
+ gsap.utils.toArray(".art img").forEach(im=>gsap.fromTo(im,{yPercent:6},{yPercent:-6,ease:"none",scrollTrigger:{trigger:im,start:"top bottom",end:"bottom top",scrub:true}}));
+ fx(".cl .cb",{x:-120,rotationY:40,opacity:0},".cl",{stag:.08});
+ fx("#story",{z:-500,rotationX:22,scale:.8,opacity:0});
+ fx(".vg .vc",(k)=>({x:k?220:-220,rotationY:k?-45:45,opacity:0}));
+ fx(".win",{y:120,rotationX:-40,transformOrigin:"50% 100%",opacity:0});
+ gsap.from(".wbig",{xPercent:-30,opacity:0,duration:1.2,ease:"power4.out",scrollTrigger:{trigger:".win",start:"top 70%"}});
+ gsap.from(".wv",{rotation:12,y:160,duration:1.3,ease:"power4.out",scrollTrigger:{trigger:".win",start:"top 70%"}});
+ fx(".rc",{x:260,rotationY:-30,opacity:0},".track",{stag:.07});
+ fx(".tbar",{y:60,opacity:0});
+ fx(".mx div",(k)=>({x:k%2?160:-160,rotationY:k%2?-30:30,opacity:0}),".mx",{stag:.06});
+ fx(".stmt",{x:-200,rotationY:30,opacity:0});
+ fx(".soc a",{scale:0,rotation:-120,opacity:0},".soc",{stag:.07,ease:"back.out(2)"});
+ fx(".ut",{x:200,rotationY:-30,opacity:0});
+ fx(".hint",{y:20,opacity:0});
+ gsap.utils.toArray("[data-r]").forEach(el=>{if(!el.dataset.fx)gsap.from(el,{y:48,opacity:0,duration:.9,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 90%"}})});
+ gsap.fromTo(".words",{xPercent:-4},{xPercent:4,ease:"none",scrollTrigger:{trigger:".words",start:"top bottom",end:"bottom top",scrub:true}});
+ document.querySelectorAll("[data-n]").forEach(el=>{const n=+el.dataset.n,p=el.hasAttribute("data-plus")?"+":"",o={v:0};
+  ScrollTrigger.create({trigger:el,start:"top 92%",once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.6,delay:.4,ease:"power2.out",onUpdate:()=>{el.textContent=Math.round(o.v)+p}})})});
+
+ /* hover tilt */
+ if(matchMedia("(pointer:fine)").matches)document.querySelectorAll(".pc,.fc,.rc,.vc,.stmt,.tc").forEach(el=>{
+  el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;gsap.to(el,{rotationY:x*10,rotationX:-y*10,transformPerspective:900,duration:.4,ease:"power2.out",overwrite:"auto"})});
+  el.addEventListener("mouseleave",()=>gsap.to(el,{rotationY:0,rotationX:0,duration:.6,ease:"power3.out",overwrite:"auto"}))});
+}
+}
+</script>
+</body>
+</html>
